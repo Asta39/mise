@@ -36,7 +36,7 @@ It runs on your phone. No account, no ads, no server holding your recipes.
 - **Video to recipe.** Share a TikTok, Instagram or YouTube video to Mise. It watches, listens and reads the caption, then writes the ingredients and method.
 - **Recipe sites, cookbook pages and screenshots** work too. Scan a page with the camera or pick a photo.
 - **Share five in a row.** Imports queue up and finish in the background.
-- **A whole creator at once.** Paste a profile link and pick the recipes you want.
+- **A whole TikTok creator at once.** Paste their profile link and pick the recipes you want. Instagram doesn't allow this, so share reels one by one and they queue up.
 - **No doubles.** Mise spots a look-alike before saving the same dish twice.
 
 <br clear="right">

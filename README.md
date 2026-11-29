@@ -57,7 +57,7 @@ It runs on your phone. No account, no ads, no server holding your recipes.
 
 <img src="screenshots/card-nutrition.webp" width="420" alt="Nutrition panel">
 
-Calories per serving with protein, carbs and fat, plus fibre, sugar and salt. Worked out from the ingredients, with estimates marked and assumptions shown.
+Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, and eight vitamins and minerals (iron, calcium, potassium, vitamins A, C and B12, folate, zinc). Worked out from the ingredients, with estimates marked and assumptions shown.
 
 ### Cook mode
 
@@ -101,6 +101,39 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt. Wo
 - **Shopping mode.** Big rows for one thumb and a basket total at the bottom.
 - **Cheapest first.** Filter recipes by what costs least to cook this week.
 
+### Money
+
+<p>
+  <img src="screenshots/phone-money.webp" width="24%" alt="Money: what's left this week">
+  <img src="screenshots/phone-money-insights.webp" width="24%" alt="Money insights">
+</p>
+
+<img src="screenshots/card-money-hero.webp" width="420" alt="Left this week">
+
+- **A food budget for any period:** a day, a week, a month or a year. Longer views count from when you set it.
+- **Spend from everywhere:** priced items you tick off the grocery list, receipts you scan (store, total and every food line) and anything you add by hand, like lunch out.
+- **What's left, every day,** whether you're on pace to finish under, and a dot for each day on or over budget.
+- **Where it went** by category, and a spending chart by day or month.
+- **Insights:** what you bought that no meal ever used, snacks and eating out counted in home meals, what you buy most, prices going up, and what each home meal costs.
+- **Ask Mise for a money check:** what to cut, what to swap and what's worth it.
+
+### Wellness
+
+<p>
+  <img src="screenshots/phone-wellness.webp" width="24%" alt="Wellness: today and the week">
+  <img src="screenshots/phone-wellness-low.webp" width="24%" alt="Running low and ease off">
+</p>
+
+<img src="screenshots/card-today.webp" width="420" alt="Today against your targets">
+
+- **Targets from your body:** age, height, weight, how active you are and your goal set daily calories, protein, fibre, sugar, salt and eight vitamins and minerals.
+- **What your logged meals add up to:** today, the week, and the portions you actually ate (½, 1, 1½ or 2).
+- **Judged per meal.** Mise only sees what you log, so it never tells you that you ate too little in a day.
+- **Running low and ease off:** what your meals are short of, with everyday Kenyan foods that fix it (omena, ndengu, managu, maziwa lala), and what's too much, with one swap each.
+- **Recipes that fill the gaps,** a short plan for the week, weight and BMI, and an optional review from Mise.
+
+Estimates from your recipes. Not medical advice.
+
 ### Snap your meal
 
 <p>
@@ -133,7 +166,7 @@ Every week and every year: your hero ingredient, the dish you kept going back to
 
 ### And the small things
 
-Dark mode · home screen widget · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
+Dark mode · an enamel or liquid glass tab bar · home screen widget · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
 
 ## Install
 
@@ -146,9 +179,9 @@ Dark mode · home screen widget · backup and restore · collections and search 
 
 ## Privacy
 
-- Your recipes, kitchen, plans and history are stored on your phone.
+- Your recipes, kitchen, plans, spending, body profile and history are stored on your phone.
 - There is no account and no Mise server.
-- Reading videos and writing recipes is done by Groq using **your own** API key. Audio, frames and text from the recipes you import are sent to Groq for that.
+- Reading videos and writing recipes is done by Groq using **your own** API key. Audio, frames and text from the recipes you import are sent to Groq for that. The optional money check and wellness review send totals and averages (no photos) the same way.
 - Photos used to fill the kitchen are read and then deleted.
 
 ## Built with

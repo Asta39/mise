@@ -143,6 +143,17 @@ section{padding:clamp(80px,11vw,160px) 0}
 footer{padding:44px 0 64px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* after tapping download: a small note pinned to the bottom */
+.dlnote{position:fixed;left:50%;bottom:clamp(16px,3vw,28px);transform:translate(-50%,140%);width:min(440px,calc(100% - 32px));z-index:30;
+  background:#141414;color:#F6F5F1;border-radius:28px;padding:16px 18px 16px 12px;display:flex;gap:12px;align-items:center;
+  box-shadow:0 24px 60px rgba(20,20,20,.28);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dlnote.on{transform:translate(-50%,0)}
+.dlnote img{width:64px;height:64px;flex:none}
+.dlnote b{display:block;font-weight:500;font-size:17px}
+.dlnote p{font-size:14px;color:rgba(246,245,241,.7);margin-top:2px;line-height:1.4}
+.dlnote a{color:#F0A830;text-decoration:underline;text-underline-offset:3px}
+.dlnote button{margin-left:auto;align-self:flex-start;background:none;border:0;color:rgba(246,245,241,.6);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;font-family:inherit}
+@media(prefers-reduced-motion:reduce){.dlnote{transition:none}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -518,15 +529,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="rv"><b>2</b><h3>Allow the install</h3><p>Android asks once to let your browser install apps. Say yes, then Install.</p></div>
       <div class="rv"><b>3</b><h3>Add your key</h3><p>Paste a free Groq key in Settings and share your first video to Mise.</p></div>
     </div>
+    <p class="small rv" style="margin-top:26px">After that, Mise updates itself. New versions download on Wi-Fi and install when you're not using it.</p>
   </div>
 </section>
+
+<div class="dlnote" id="dlnote" role="status" aria-live="polite">
+  <img src="assets/mascot-happy.webp" alt="">
+  <div><b id="dlnote-title">Downloading Mise…</b><p id="dlnote-body"></p></div>
+  <button type="button" aria-label="Close" onclick="document.getElementById('dlnote').classList.remove('on')">×</button>
+</div>
 
 <footer><div class="wrap"><span>Mise · made in Nairobi</span><span>Recipes stay on your phone.</span></div></footer>
 
 <script>
   // release link
   document.querySelectorAll('[data-release]').forEach(a => {
-    if (RELEASE_URL) { a.href = RELEASE_URL; a.setAttribute('download', ''); }
+    if (RELEASE_URL) {
+      a.href = RELEASE_URL;
+      a.setAttribute('download', 'mise.apk');
+      // the file downloads straight away; say what happens next
+      a.addEventListener('click', e => {
+        const android = /android/i.test(navigator.userAgent);
+        const note = document.getElementById('dlnote');
+        const t = document.getElementById('dlnote-title'), b = document.getElementById('dlnote-body');
+        if (android) {
+          t.textContent = 'Downloading Mise…';
+          b.innerHTML = 'When it finishes, tap it in your notifications and choose <b style="display:inline;font-size:inherit">Install</b>. Didn\'t start? <a href="' + RELEASE_URL + '">Tap here</a>.';
+        } else {
+          e.preventDefault();
+          t.textContent = 'Mise is for Android';
+          b.innerHTML = 'Open this page on your Android phone and tap Download there. Or <a href="' + RELEASE_URL + '">download the file</a> to move it across.';
+        }
+        note.classList.add('on');
+        clearTimeout(note._t);
+        note._t = setTimeout(() => note.classList.remove('on'), 14000);
+      });
+    }
     else if (a.closest('#download')) { a.classList.add('off'); a.querySelector('span').textContent = 'Release coming soon'; }
   });
   document.querySelectorAll('[data-note]').forEach(n => n.textContent = RELEASE_NOTE);

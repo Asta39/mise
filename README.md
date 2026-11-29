@@ -175,6 +175,8 @@ Dark mode · an enamel or liquid glass tab bar · home screen widget · backup a
 3. Open Mise, go to **Settings**, and paste a free [Groq](https://console.groq.com/keys) API key.
 4. Share your first cooking video to Mise.
 
+**Updates:** from 1.1.0, Mise updates itself. It checks for a new release twice a day, downloads it on Wi-Fi, checks it against the release's SHA-256, and installs it when you're not using the app. Android asks you to confirm the first in-app update; after that, updates install on their own (Android 12 and newer). Turn it off, or update by hand, in **Settings → Updates**.
+
 **Requirements:** Android 7.0 or newer, 64-bit ARM (almost every phone from the last several years). The download is large because the video tools are bundled inside.
 
 ## Privacy
@@ -183,6 +185,7 @@ Dark mode · an enamel or liquid glass tab bar · home screen widget · backup a
 - There is no account and no Mise server.
 - Reading videos and writing recipes is done by Groq using **your own** API key. Audio, frames and text from the recipes you import are sent to Groq for that. The optional money check and wellness review send totals and averages (no photos) the same way.
 - Photos used to fill the kitchen are read and then deleted.
+- To check for updates, Mise asks GitHub for the latest release. Nothing about you is sent with it.
 
 ## Built with
 

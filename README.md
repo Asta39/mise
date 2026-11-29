@@ -109,6 +109,7 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, an
 - **Shopping mode.** Big rows for one thumb and a basket total at the bottom.
 - **Cheapest first.** Filter recipes by what costs least to cook this week.
 - **Ate it.** Mark a planned meal as eaten, at the time you had it.
+- **In season.** A filter and tags for mangoes and avocados in season and tomatoes when they're cheap, plus anything cheaper than you used to pay.
 
 ### Money
 
@@ -124,6 +125,8 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, an
 - **What's left, every day,** whether you're on pace to finish under, and a dot for each day on or over budget.
 - **Where it went** by category, and a spending chart by day or month.
 - **Insights:** what you bought that no meal ever used, snacks and eating out counted in home meals, what you buy most, prices going up, and what each home meal costs.
+- **A budget per category,** like eating out or snacks, with a warning when one runs over.
+- **Import from M-Pesa:** optional. Mise reads your M-Pesa messages on the phone, picks out payments to food shops and restaurants, and you choose what to add. Money sent to people, bills and airtime are left out.
 - **Ask Mise for a money check:** what to cut, what to swap and what's worth it.
 
 ### Wellness
@@ -138,6 +141,8 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, an
 - **Targets from your body:** age, height, weight, how active you are and your goal set daily calories, protein, fibre, sugar, salt and eight vitamins and minerals.
 - **What your logged meals add up to:** today, the week, and the portions you actually ate (½, 1, 1½ or 2), each with its meal and time.
 - **Didn't cook it in Mise or take a photo?** Tap **I ate this** on the recipe and pick breakfast, lunch, dinner or a snack, the day and the time. It counts the same.
+- **Scan a barcode** to log a packaged snack or drink with its real nutrition (from Open Food Facts), or to add it to your kitchen or grocery list.
+- **Water,** glass by glass, against a target from your weight.
 - **Judged per meal.** Mise only sees what you log, so it never tells you that you ate too little in a day.
 - **Running low and ease off:** what your meals are short of, with everyday Kenyan foods that fix it (omena, ndengu, managu, maziwa lala), and what's too much, with one swap each.
 - **Recipes that fill the gaps,** a short plan for the week, weight and BMI, and an optional review from Mise.
@@ -162,7 +167,7 @@ Take a photo of the plate and Mise works out the dish, matching it to a saved or
   <img src="screenshots/phone-wrapped-time.webp" width="24%" alt="Time at the stove">
 </p>
 
-Every week and every year: your hero ingredient, the dish you kept going back to, and the time you spent at the stove.
+Every week and every year: your hero ingredient, the dish you kept going back to, the time you spent at the stove, what the food cost ("The food money") and what it added up to ("Your plate").
 
 ### Share
 
@@ -176,7 +181,7 @@ Every week and every year: your hero ingredient, the dish you kept going back to
 
 ### And the small things
 
-Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar · home screen widget · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
+Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar · a home screen widget with your next meal and a camera to snap what you ate · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
 
 ## Install
 
@@ -187,7 +192,7 @@ Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar
 
 **Updates:** from 1.1.0, Mise updates itself. It checks for a new release twice a day, downloads it on Wi-Fi, checks it against the release's SHA-256, and installs it when you're not using the app. Android asks you to confirm the first in-app update; after that, updates install on their own (Android 12 and newer). Turn it off, or update by hand, in **Settings → Updates**.
 
-**Requirements:** Android 7.0 or newer, 64-bit ARM (almost every phone from the last several years). The download is 81 MB because the video tools are bundled inside.
+**Requirements:** Android 7.0 or newer, 64-bit ARM (almost every phone from the last several years). The download is 81 MB because the video tools are bundled inside. Barcode scanning needs Google Play services.
 
 ## Privacy
 
@@ -196,6 +201,8 @@ Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar
 - Reading videos and writing recipes is done by Groq using **your own** API key. Audio, frames and text from the recipes you import are sent to Groq for that. The optional money check and wellness review send totals and averages (no photos) the same way.
 - Photos used to fill the kitchen are read and then deleted.
 - To check for updates, Mise asks GitHub for the latest release. Nothing about you is sent with it.
+- Barcode lookups send only the barcode to Open Food Facts.
+- M-Pesa import is off until you start it. Messages are read on the phone and only from MPESA; nothing is sent anywhere.
 
 ## Built with
 

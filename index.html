@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise — every recipe you save, finally cooked</title>
+<meta name="description" content="Mise turns cooking videos into real recipes, knows what's in your kitchen, plans your week and writes the shopping list. Private, on your phone.">
+<meta property="og:title" content="Mise — every recipe you save, finally cooked">
+<meta property="og:description" content="Save from TikTok, Instagram and YouTube. Plan the week. Shop once. Cook hands-free.">
+<meta property="og:image" content="assets/scene-pair.jpg">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="preload" href="assets/Outfit.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  // The APK sits next to this page (deployed with it), so the download starts
+  // without leaving the site. GitHub's release is the fallback.
+  const RELEASE_URL = 'mise.apk';
+  const RELEASE_FALLBACK = 'https://github.com/Asta39/mise/releases/latest/download/mise.apk';
+  const RELEASE_NOTE = 'Android 7 or newer · 81 MB';
+</script>
+<style>
+@font-face{font-family:Outfit;src:url(assets/Outfit.ttf);font-weight:100 900;font-display:swap}
+:root{
+  --canvas:#F6F5F1;--surface:#fff;--sunken:#EFEDE7;--ink:#141414;--ink2:#5E5C57;--ink3:#9A978F;--line:#E4E1DA;
+  --panel:#121212;--on:#F6F5F1;--saffron:#F0A830;--butter:#F6E7A1;--powder:#CFE0F2;--dhania:#D3E9CF;--peach:#F7D9C4;--lilac:#E2DAF2;
+  --r:36px;--w:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--canvas);color:var(--ink);font-weight:350;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,8.4vw,112px)}
+h2{font-size:clamp(36px,5.6vw,72px)}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:400;letter-spacing:-.015em;line-height:1.15}
+.lede{font-size:clamp(18px,1.9vw,23px);color:var(--ink2);max-width:34em;text-wrap:pretty}
+.eyebrow{font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--on);font-size:17px;font-weight:500;transition:transform .2s,opacity .2s;border:0;font-family:inherit;cursor:pointer}
+.pill:hover{transform:scale(1.03)}
+.pill.off{opacity:.45;pointer-events:none}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.4px rgba(20,20,20,.22)}
+.pill svg{width:20px;height:20px}
+.small{font-size:14px;color:var(--ink3)}
+
+/* no header bar: just the mascot, pinned top centre */
+nav{position:sticky;top:clamp(8px,1.4vw,16px);z-index:20;height:0;display:flex;justify-content:center;pointer-events:none}
+.mark{--m:clamp(72px,8vw,108px);display:block;flex:none;width:var(--m);height:var(--m);pointer-events:auto;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.mark img{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(20,20,20,.22))}
+.mark:hover{transform:scale(1.07) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.mark{transition:none}}
+
+/* hero */
+.hero{padding:clamp(120px,14vw,190px) 0 0;text-align:center}
+.hero .lede{margin:26px auto 34px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hero .small{margin-top:14px}
+.stage{position:relative;margin:clamp(40px,6vw,80px) auto 0;max-width:1100px;height:clamp(420px,62vw,760px)}
+.stage img{position:absolute;bottom:0;filter:drop-shadow(0 40px 50px rgba(20,20,20,.18))}
+.stage .mid{left:50%;height:100%;width:auto;transform:translateX(-50%);z-index:3}
+.stage .l{left:11%;height:80%;width:auto;z-index:2}
+.stage .r{right:11%;height:80%;width:auto;z-index:2}
+.stage .fl{filter:drop-shadow(0 18px 24px rgba(20,20,20,.16));z-index:4;bottom:auto}
+.stage .f1{width:26%;left:0;top:22%}
+.stage .f2{width:24%;right:0;top:52%}
+@media(max-width:700px){.stage .l,.stage .r{display:none}.stage .f1{width:44%;left:-4%;top:8%}.stage .f2{width:42%;right:-4%;top:58%}}
+
+/* sections */
+section{padding:clamp(80px,11vw,160px) 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.split.flip>.art{order:-1}
+.split .lede{margin-top:22px}
+.art{position:relative;display:flex;justify-content:center}
+.art .phone{height:clamp(480px,56vw,720px);width:auto;filter:drop-shadow(0 36px 44px rgba(20,20,20,.18))}
+.art .float{position:absolute;filter:drop-shadow(0 18px 26px rgba(20,20,20,.18))}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split.flip>.art{order:0}}
+.list{list-style:none;padding:0;margin-top:30px;display:grid;gap:16px}
+.list li{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:17.5px;color:var(--ink2)}
+.list b{color:var(--ink);font-weight:500}
+.list i{width:28px;height:28px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-top:1px}
+.list i::after{content:"";width:9px;height:5px;border:solid var(--on);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg) translate(1px,-1px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{height:38px;padding:0 16px;border-radius:999px;background:var(--surface);display:inline-flex;align-items:center;font-size:15px;box-shadow:0 1px 0 rgba(20,20,20,.05)}
+
+.art.duo .phone:first-child{transform:translateX(-20%)}
+.art.duo .phone.b{position:absolute;height:84%;right:0;bottom:-3%}
+.cards4{align-items:start;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.6vw,18px);margin-top:clamp(40px,6vw,72px)}
+.cards4 img{filter:drop-shadow(0 16px 22px rgba(20,20,20,.12))}
+@media(max-width:700px){.cards4{grid-template-columns:repeat(2,1fr)}}
+.under{margin-top:36px;filter:drop-shadow(0 18px 26px rgba(20,20,20,.14))}
+/* two phones side by side, the second a step lower */
+.pair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3vw,40px);margin-top:clamp(40px,6vw,72px)}
+.pair img{height:clamp(360px,48vw,660px);width:auto;filter:drop-shadow(0 36px 44px rgba(20,20,20,.18))}
+.pair .b{margin-top:clamp(40px,6vw,90px)}
+/* tinted blocks */
+.block{border-radius:var(--r);padding:clamp(36px,6vw,88px);overflow:hidden;position:relative}
+.block.dark{background:var(--panel);color:var(--on)}
+.block.dark .lede,.block.dark .list li{color:rgba(246,245,241,.62)}
+.block.dark .list b{color:var(--on)}
+.block.dark .list i{background:var(--saffron)}.block.dark .list i::after{border-color:#141414}
+.block.dark .eyebrow{color:var(--saffron)}
+.dhania,.tile.dhania{background:var(--dhania)}.butter,.tile.butter{background:var(--butter)}.peach,.tile.peach{background:var(--peach)}.powder,.tile.powder{background:var(--powder)}.lilac,.tile.lilac{background:var(--lilac)}
+.tile.butter p,.tile.peach p,.tile.powder p,.tile.lilac p{color:rgba(20,20,20,.62)}
+/* enamel: solid colour, soft top light, glazed rim */
+.enamel{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%),#3E8E5A;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.16);color:#fff}
+.enamel .lede{color:rgba(255,255,255,.8)}.enamel .eyebrow{color:rgba(255,255,255,.75)}
+
+.ings{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1.4vw,16px);max-width:860px;margin:44px auto 0}
+@media(max-width:700px){.ings{grid-template-columns:repeat(4,1fr)}}
+.ings img{width:100%;filter:drop-shadow(0 12px 14px rgba(20,20,20,.16))}
+
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.4vw,32px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.row4 img{filter:drop-shadow(0 30px 36px rgba(0,0,0,.28))}
+.row4 img:nth-child(odd){transform:translateY(28px)}
+@media(max-width:700px){.row4{grid-template-columns:repeat(2,1fr)}.row4 img:nth-child(odd){transform:none}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.tile{grid-column:span 2;border-radius:30px;background:var(--surface);padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.tile p{color:var(--ink2);font-size:16px;margin-top:8px}
+.tile.w3{grid-column:span 3}.tile.w4{grid-column:span 4}
+.tile.dark{background:var(--panel);color:var(--on)}.tile.dark p{color:rgba(246,245,241,.6)}
+.tile .big{font-size:clamp(44px,5vw,68px);font-weight:250;letter-spacing:-.03em;line-height:1}
+.tile .big small{font-size:.36em;letter-spacing:0;font-weight:400;margin-left:6px;opacity:.6}
+.ticks{display:flex;gap:5px;align-items:flex-end;height:44px}
+.ticks b{flex:1;max-width:7px;height:100%;border-radius:3px;background:rgba(246,245,241,.16)}
+.ticks b.on{background:var(--saffron)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:210px}
+.dots b{aspect-ratio:1;border-radius:50%;background:rgba(20,20,20,.12)}.dots b.on{background:var(--ink)}
+@media(max-width:860px){.tile,.tile.w3,.tile.w4{grid-column:span 6}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.gallery img{border-radius:30px;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery img:last-child{display:none}}
+
+/* download */
+.dl{text-align:center}
+.dl .lede{margin:22px auto 34px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;text-align:left}
+.steps div{background:var(--surface);border-radius:28px;padding:26px}
+.steps b{display:block;font-size:40px;font-weight:250;letter-spacing:-.03em;line-height:1;margin-bottom:14px}
+.steps p{color:var(--ink2);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+footer{padding:44px 0 64px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* after tapping download: a small note pinned to the bottom */
+.dlnote{position:fixed;left:50%;bottom:clamp(16px,3vw,28px);transform:translate(-50%,140%);width:min(440px,calc(100% - 32px));z-index:30;
+  background:#141414;color:#F6F5F1;border-radius:28px;padding:16px 18px 16px 12px;display:flex;gap:12px;align-items:center;
+  box-shadow:0 24px 60px rgba(20,20,20,.28);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dlnote.on{transform:translate(-50%,0)}
+.dlnote img{width:64px;height:64px;flex:none}
+.dlnote b{display:block;font-weight:500;font-size:17px}
+.dlnote p{font-size:14px;color:rgba(246,245,241,.7);margin-top:2px;line-height:1.4}
+.dlnote a{color:#F0A830;text-decoration:underline;text-underline-offset:3px}
+.dlnote ol{margin:8px 0 0;padding-left:18px;font-size:14px;color:rgba(246,245,241,.85);line-height:1.45}
+.dlnote li{margin:3px 0}
+.dlnote li b{display:inline;font-size:inherit;color:#F6F5F1}
+.dlnote small{display:block;margin-top:8px;font-size:12.5px;color:rgba(246,245,241,.55)}
+.dlnote button{margin-left:auto;align-self:flex-start;background:none;border:0;color:rgba(246,245,241,.6);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;font-family:inherit}
+@media(prefers-reduced-motion:reduce){.dlnote{transition:none}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><a class="mark" href="#top" aria-label="Mise, back to top"><img src="assets/mascot-idle.webp" alt="Mise"></a></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="rv">Every recipe you save.<br>Finally cooked.</h1>
+    <p class="lede rv">Mise turns the cooking videos you keep saving into real recipes, knows what's in your kitchen, plans the week, writes the shopping list, and keeps an eye on your budget and your health.</p>
+    <div class="cta rv">
+      <a class="pill" data-release href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span>Download for Android</span></a>
+      <a class="pill ghost" href="#save">See what it does</a>
+    </div>
+    <p class="small rv" data-note></p>
+    <div class="stage rv">
+      <img class="l" src="assets/phone-recipe.webp" alt="A saved recipe in Mise">
+      <img class="mid" src="assets/phone-home.webp" alt="The Mise home screen">
+      <img class="r" src="assets/phone-wrapped-hero.webp" alt="Mise Wrapped">
+      <img class="fl f1" src="assets/card-ask.webp" alt="">
+      <img class="fl f2" src="assets/card-tonight.webp" alt="">
+    </div>
+  </div>
+</header>
+
+<section id="save">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Save</p>
+      <h2>Send it a video.<br>Get a recipe.</h2>
+      <p class="lede">Share a cooking video to Mise and it watches, listens and reads the caption, then writes out the ingredients and the method. The video stays one tap away.</p>
+      <div class="chips"><span>TikTok</span><span>Instagram</span><span>YouTube</span><span>Any recipe site</span><span>Cookbook page</span><span>Screenshot</span></div>
+      <ul class="list">
+        <li><i></i><span><b>Share five in a row.</b> They line up and save in the background while you keep scrolling.</span></li>
+        <li><i></i><span><b>A whole TikTok creator at once.</b> Paste their profile link and pick the recipes you want.</span></li>
+        <li><i></i><span><b>No doubles.</b> Mise spots a look-alike before it saves the same dish twice.</span></li>
+        <li><i></i><span><b>A first look.</b> The first time you open a new recipe, its ingredients burst out of the video and settle into the list.</span></li>
+      </ul>
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-recipe.webp" alt="A recipe saved from a video"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="rv">
+      <p class="eyebrow">The recipe page</p>
+      <h2>Everything the video skipped.</h2>
+      <p class="lede">Clear quantities, a real method, and a photo for each step pulled from the video itself.</p>
+      <ul class="list">
+        <li><i></i><span><b>Scale it.</b> Change the portions and every quantity follows.</span></li>
+        <li><i></i><span><b>A timer on every step.</b> Five minutes to dice, twenty-five in the air fryer. Each one is ready to start.</span></li>
+        <li><i></i><span><b>Tick what you need.</b> The ingredients fly into your basket and onto the grocery list.</span></li>
+        <li><i></i><span><b>Metric or original.</b> Flip between grams and the cups the creator used.</span></li>
+        <li><i></i><span><b>Remix it.</b> Vegetarian, cheaper, quicker, or with what you already have.</span></li>
+        <li><i></i><span><b>No method in the video?</b> Mise writes one you can edit.</span></li>
+      </ul>
+    </div>
+    <div class="art duo rv"><img class="phone" src="assets/phone-recipe-ingredients.webp" alt="Ingredients on a recipe page"><img class="phone b" src="assets/phone-method.webp" alt="The method, with a timer on every step"></div>
+  </div>
+</section>
+
+<section id="nutrition" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Nutrition</p>
+      <h2>Know what's on the plate.</h2>
+      <p class="lede">Every recipe gets its numbers, worked out from the ingredients and their weights. No typing, no barcode scanning.</p>
+      <ul class="list">
+        <li><i></i><span><b>Calories per serving,</b> with protein, carbs and fat at a glance.</span></li>
+        <li><i></i><span><b>Fibre, sugar and salt</b> underneath, for when you're watching one.</span></li>
+        <li><i></i><span><b>Too big a plate?</b> Split it into more portions and the numbers follow.</span></li>
+        <li><i></i><span><b>Vitamins and minerals too.</b> Iron, calcium, vitamin C, folate and four more, per serving.</span></li>
+        <li><i></i><span><b>Honest about guesses.</b> Estimates are marked, with what Mise assumed.</span></li>
+      </ul>
+      <img class="under" src="assets/card-nutrition.webp" alt="Nutrition panel: 2540 kcal per serving with protein, carbs and fat">
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-nutrition.webp" alt="Nutrition on a recipe page"></div>
+  </div>
+</section>
+
+<section id="kitchen" style="padding-top:0">
+  <div class="wrap">
+    <div class="block dhania rv" style="text-align:center">
+      <p class="eyebrow">Your kitchen</p>
+      <h2>One photo.<br>The whole shelf.</h2>
+      <p class="lede" style="margin:22px auto 0">Snap the fridge, a market bag or a receipt. Mise lists the food it sees and puts it on your shelf, so it always knows what you can cook tonight and what's running low.</p>
+      <div class="ings">
+        <img src="assets/ing-tomato.webp" alt=""><img src="assets/ing-red_onion.webp" alt=""><img src="assets/ing-garlic.webp" alt=""><img src="assets/ing-dhania.webp" alt=""><img src="assets/ing-egg.webp" alt=""><img src="assets/ing-chilli.webp" alt=""><img src="assets/ing-lemon.webp" alt=""><img src="assets/ing-sukuma_wiki.webp" alt="">
+      </div>
+      <p class="small" style="margin-top:34px;color:var(--ink2)">The photo is only read, never kept.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ask" style="padding-top:0">
+  <div class="wrap">
+    <div class="block dark rv">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Ask Mise</p>
+          <h2>Dinner in 30 minutes?</h2>
+          <p class="lede">Ask out loud or type. Mise answers from your own recipes and your own kitchen, then does the next thing for you.</p>
+          <ul class="list">
+            <li><i></i><span><b>It acts.</b> Adds to the plan, puts things on the list, starts cooking.</span></li>
+            <li><i></i><span><b>Show it a photo.</b> A plate, a vegetable, a label. It tells you what to do with it.</span></li>
+            <li><i></i><span><b>Log what you cooked.</b> Snap the plate and Mise works out the dish.</span></li>
+          </ul>
+        </div>
+        <div class="art">
+          <img class="phone" src="assets/phone-ask.webp" alt="Chatting with Mise">
+          <img class="float" src="assets/mascot-happy.webp" alt="" style="width:30%;left:0;bottom:0">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="rv">
+      <p class="eyebrow">Plan</p>
+      <h2>A week of meals in one tap.</h2>
+      <p class="lede">Breakfast, lunch and dinner, planned around what's already on your shelf and what you haven't cooked in a while.</p>
+      <ul class="list">
+        <li><i></i><span><b>Cook a full meal.</b> Pick the dishes and when you want to eat. Mise staggers the starts so everything lands on the table together.</span></li>
+        <li><i></i><span><b>Leftovers count.</b> Save them when you finish cooking and they show up in the plan.</span></li>
+        <li><i></i><span><b>Ate it.</b> Mark a planned meal as eaten, at the time you had it.</span></li>
+        <li><i></i><span><b>In season.</b> Mangoes, avocados, tomatoes when they're cheap, and anything cheaper than you used to pay.</span></li>
+        <li><i></i><span><b>A gentle nudge.</b> A reminder with tonight's dish, if you want one.</span></li>
+      </ul>
+    </div>
+    <div class="art rv">
+      <img class="phone" src="assets/phone-plan.webp" alt="The weekly plan">
+    </div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Shop</p>
+      <h2>One list.<br>Sorted by where you buy it.</h2>
+      <p class="lede">The week's ingredients, minus what you already have, grouped by shop with a running total in shillings.</p>
+      <ul class="list">
+        <li><i></i><span><b>Prices and a budget.</b> Set what things cost once. Mise remembers and tells you where the week stands.</span></li>
+        <li><i></i><span><b>Shopping mode.</b> Big rows for one thumb, the screen stays on, the basket total sits at the bottom.</span></li>
+        <li><i></i><span><b>Cheapest first.</b> Filter your recipes by what costs least to cook this week.</span></li>
+      </ul>
+      <img src="assets/card-money.webp" alt="Budget, spend and price cards" style="margin-top:36px;filter:drop-shadow(0 18px 26px rgba(20,20,20,.14))">
+    </div>
+    <div class="art rv">
+      <img class="phone" src="assets/phone-grocery.webp" alt="The grocery list" style="transform:translateX(-16%)">
+      <img class="float phone" src="assets/angle-shopping.webp" alt="Shopping mode" style="height:80%;right:-2%;bottom:0">
+    </div>
+  </div>
+</section>
+
+<section id="money" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <p class="eyebrow">Money</p>
+      <h2>Know where the<br>food money goes.</h2>
+      <p class="lede" style="margin:22px auto 0">Set a budget for the day, the week, the month or the year. Mise counts everything you tick off the list, every receipt you scan and anything you add, then tells you what to change.</p>
+    </div>
+    <div class="pair rv">
+      <img src="assets/phone-money.webp" alt="Money: what's left this week, day dots, spending chart">
+      <img class="b" src="assets/phone-money-insights.webp" alt="Money insights: snacks and eating out, what you buy most">
+    </div>
+    <div class="bento">
+      <div class="tile dark w3 rv"><div class="big">1,540<small>left</small></div><div><h3>What's left, every day</h3><p>How much you can spend a day for the rest of the week, and whether you're on pace to finish under.</p></div></div>
+      <div class="tile butter w3 rv"><div class="dots" aria-hidden="true"></div><div><h3>Days on budget</h3><p>One dot a day: black when you stayed under, saffron when you went over.</p></div></div>
+      <div class="tile rv"><div class="big">350<small>KES</small></div><div><h3>Never made it into a meal</h3><p>What you bought that no meal you cooked ever used.</p></div></div>
+      <div class="tile lilac rv"><div class="big">= 3<small>meals</small></div><div><h3>Snacks and eating out</h3><p>Counted in home dinners, so the number means something.</p></div></div>
+      <div class="tile peach rv"><div class="big">↑ 12%</div><div><h3>Prices going up</h3><p>Things that cost more than the first time you bought them.</p></div></div>
+      <div class="tile w3 rv"><div class="big">Naivas</div><div><h3>Scan a receipt</h3><p>The store, the total and every food item, straight into your spending and your kitchen.</p></div></div>
+      <div class="tile powder w3 rv"><div class="big">Cut · Swap · Keep</div><div><h3>Ask for a money check</h3><p>Mise reads your month and says what to stop buying, what to swap and what's worth it.</p></div></div>
+      <div class="tile dhania w3 rv"><div class="big">M-Pesa</div><div><h3>From your messages</h3><p>Pick out what you paid to food shops and restaurants. Optional, read on your phone, and you choose what goes in.</p></div></div>
+      <div class="tile w3 rv"><div class="big">2,000<small>a month</small></div><div><h3>A budget per category</h3><p>Give eating out or snacks a limit of their own, and see when one runs over.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cook" style="padding-top:0">
+  <div class="wrap">
+    <div class="block dark rv">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Cook mode</p>
+          <h2>Hands full? Just say next.</h2>
+          <p class="lede">One step at a time, in type you can read from across the counter, with the photo of what it should look like right now.</p>
+          <ul class="list">
+            <li><i></i><span><b>Hands-free.</b> Say next, back, repeat or start the timer.</span></li>
+            <li><i></i><span><b>Timers that keep running.</b> Start the 25 minutes and move on to the next step.</span></li>
+            <li><i></i><span><b>What you need, right there.</b> Each step shows its own ingredients.</span></li>
+            <li><i></i><span><b>Volume keys move steps.</b> For when your fingers are covered in marinade.</span></li>
+          </ul>
+        </div>
+        <div class="art duo">
+          <img class="phone" src="assets/phone-cook.webp" alt="Cook mode on step 3 with a 25 minute timer">
+          <img class="phone b" src="assets/angle-cook.webp" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="tile dark w3 rv"><div class="ticks" aria-hidden="true"></div><div><h3>It listens while you cook</h3><p>No flour on the screen. Mute it with one tap when the kitchen gets loud.</p></div></div>
+      <div class="tile butter w3 rv"><div class="big">12:00<small>min</small></div><div><h3>Timers in the steps</h3><p>Any time in the method becomes a timer you start with a tap.</p></div></div>
+      <div class="tile rv"><div class="big">1<small>step at a time</small></div><div><h3>Step photos</h3><p>See what it should look like before you move on.</p></div></div>
+      <div class="tile peach rv"><div class="big">19:00</div><div><h3>Eat together</h3><p>Start reminders for each dish, timed back from when you eat.</p></div></div>
+      <div class="tile rv"><div class="dots" aria-hidden="true"></div><div><h3>Screen stays on</h3><p>And when you're done, the dish is logged for your week.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="log" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="rv">
+      <p class="eyebrow">Snap your meal</p>
+      <h2>Show it the plate.<br>It works out the dish.</h2>
+      <p class="lede">Cooked something without opening the app? Take a photo of the plate and Mise figures out what it is.</p>
+      <ul class="list">
+        <li><i></i><span><b>It knows your recipes.</b> The photo is matched to what you've saved or planned for the week.</span></li>
+        <li><i></i><span><b>Something new gets its own card,</b> with your photo as the cover.</span></li>
+        <li><i></i><span><b>Rate it.</b> Five stars or two, it goes in your cook log.</span></li>
+        <li><i></i><span><b>Camera or gallery.</b> Last night's dinner counts too.</span></li>
+      </ul>
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-log-dish.webp" alt="What did you cook? Take a photo or pick one from the gallery"></div>
+  </div>
+</section>
+
+<section id="cooked" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <p class="eyebrow">Cooked in November</p>
+        <h2>A month you can see.</h2>
+        <p class="lede">Every meal you cook lands on the calendar with its photo. Flip back through the months, see what you make most, and which cuisine is winning.</p>
+        <ul class="list">
+          <li><i></i><span><b>A photo on the day.</b> The calendar fills with what you actually ate.</span></li>
+          <li><i></i><span><b>Most cooked and by cuisine.</b> Your habits, counted.</span></li>
+          <li><i></i><span><b>A cook log</b> with your ratings, newest first.</span></li>
+          <li><i></i><span><b>This week and your year</b> are one tap away.</span></li>
+        </ul>
+        <img class="under" src="assets/card-most-cooked.webp" alt="Most cooked: milk bread sandwich with fried egg" style="max-width:340px">
+      </div>
+      <div class="art rv"><img class="phone" src="assets/phone-cooked.webp" alt="The Cooked page for November"></div>
+    </div>
+    <div class="cards4 rv">
+      <img src="assets/card-week.webp" alt="This week: 6 of 7 planned"><img src="assets/card-cooked.webp" alt="Cooked in Nov: 1 meal"><img src="assets/card-grocery.webp" alt="Grocery: 28 to buy"><img src="assets/card-untried.webp" alt="Untried: 7 saved">
+    </div>
+    <p class="small rv" style="text-align:center;margin-top:22px">The same story on your Home screen, in four tiles.</p>
+  </div>
+</section>
+
+<section id="wellness" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Wellness</p>
+      <h2>What your meals<br>add up to.</h2>
+      <p class="lede">Tell Mise your age, height, weight and how active you are. Every meal you cook or snap is measured against what your body needs.</p>
+      <ul class="list">
+        <li><i></i><span><b>Today at a glance.</b> Calories against your target, protein, carbs and fat, fibre, sugar and salt.</span></li>
+        <li><i></i><span><b>Judged per meal.</b> Mise only sees what you log, so it never tells you that you ate too little.</span></li>
+        <li><i></i><span><b>Portions that match.</b> Ate half, or seconds? Tap ½, 1, 1½ or 2.</span></li>
+        <li><i></i><span><b>Didn't cook it in Mise?</b> Tap I ate this on the recipe, pick the meal and the time, and it counts the same.</span></li>
+        <li><i></i><span><b>Scan a barcode.</b> Packaged snacks and drinks log with their real nutrition.</span></li>
+        <li><i></i><span><b>Water,</b> glass by glass, against a target from your weight.</span></li>
+        <li><i></i><span><b>Weight and BMI,</b> with a line of how it's moving.</span></li>
+      </ul>
+      <img class="under" src="assets/card-today.webp" alt="Today: 1,820 of 1,930 kcal with protein, carbs and fat" style="max-width:480px">
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-wellness.webp" alt="Wellness: today, the week, portions"></div>
+  </div>
+  <div class="wrap split flip" style="margin-top:clamp(60px,8vw,120px)">
+    <div class="rv">
+      <h3 style="font-size:clamp(28px,3.4vw,44px);font-weight:300;letter-spacing:-.02em">Running low. Ease off.</h3>
+      <p class="lede">The vitamins and minerals your meals are short of, with everyday Kenyan foods that fix them: omena, ndengu, managu, maziwa lala. And what you're having too much of, with one easy swap each.</p>
+      <ul class="list">
+        <li><i></i><span><b>Eight vitamins and minerals,</b> set for your age and sex.</span></li>
+        <li><i></i><span><b>Recipes that fill the gaps,</b> picked from your own library.</span></li>
+        <li><i></i><span><b>A plan for the week,</b> or ask Mise for a review: what to add, cut or swap.</span></li>
+      </ul>
+      <p class="small" style="margin-top:22px">Estimates from your recipes. Not medical advice.</p>
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-wellness-low.webp" alt="Running low and ease off cards"></div>
+  </div>
+</section>
+
+<section id="wrapped" style="padding-top:0">
+  <div class="wrap">
+    <div class="block enamel rv" style="text-align:center">
+      <p class="eyebrow">Wrapped</p>
+      <h2>Your week in the kitchen.</h2>
+      <p class="lede" style="margin:22px auto 0">Every week and every year, Mise tells the story of what you cooked: the hero ingredient, the dish you kept going back to, the time you spent at the stove, what it all cost and what it added up to. Yours to share.</p>
+      <div class="row4">
+        <img src="assets/phone-wrapped-cover.webp" alt="Wrapped cover">
+        <img src="assets/phone-wrapped-hero.webp" alt="Hero ingredient">
+        <img src="assets/phone-wrapped-dish.webp" alt="Dish of the week">
+        <img src="assets/phone-wrapped-time.webp" alt="Time cooking">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="rv">
+      <p class="eyebrow">Library</p>
+      <h2>Your cookbook, at a glance.</h2>
+      <p class="lede">Collections, search, and quick filters for tonight, under 30 minutes, untried and cheapest. Delete what you don't want, duplicates included.</p>
+      <img src="assets/card-glance.webp" alt="Library glance cards" style="margin-top:36px;filter:drop-shadow(0 18px 26px rgba(20,20,20,.14))">
+    </div>
+    <div class="art rv"><img class="phone" src="assets/phone-library.webp" alt="The recipe library"></div>
+  </div>
+</section>
+
+<section id="share" style="padding-top:0">
+  <div class="wrap">
+    <div class="block peach rv">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Share</p>
+          <h2>A recipe worth sending.</h2>
+          <p class="lede" style="color:rgba(20,20,20,.66)">Turn any recipe into a card with the photo, every ingredient written out, and the method when there is one.</p>
+          <ul class="list">
+            <li><i></i><span style="color:rgba(20,20,20,.66)"><b>Story or post.</b> Sized for both, ready for WhatsApp and Instagram.</span></li>
+            <li><i></i><span style="color:rgba(20,20,20,.66)"><b>Send as text instead.</b> For the group chat that just wants the list.</span></li>
+            <li><i></i><span style="color:rgba(20,20,20,.66)"><b>Send to another Mise.</b> A small .mise file opens straight into their library.</span></li>
+            <li><i></i><span style="color:rgba(20,20,20,.66)"><b>Credit stays on.</b> The creator's name travels with the card.</span></li>
+          </ul>
+        </div>
+        <div class="art"><img src="assets/card-share.webp" alt="A recipe share card with the ingredients written out" style="max-height:680px;width:auto;filter:drop-shadow(0 30px 40px rgba(20,20,20,.2))"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><h2>And the small things.</h2></div>
+    <div class="bento">
+      <div class="tile w4 lilac rv"><div class="big">Remix</div><div><h3>Make it yours</h3><p>A Kenyan twist, a cheaper cut, no meat, half the time. Mise rewrites the recipe and keeps the original next to it.</p></div></div>
+      <div class="tile dark rv"><div class="big">Aa</div><div><h3>Dark mode</h3><p>Light, dark, or follow the phone.</p></div></div>
+      <div class="tile rv"><div class="big">Snap</div><div><h3>Home screen widget</h3><p>Your next meal as a big photo, and a camera to snap what you ate straight into Mise.</p></div></div>
+      <div class="tile powder rv"><div class="big">1<small>file</small></div><div><h3>Backups</h3><p>Export everything to one file. Bring it back on any phone.</p></div></div>
+      <div class="tile butter rv"><div class="big">2<small>left</small></div><div><h3>Running low</h3><p>Mise notices what's nearly finished before you start cooking.</p></div></div>
+    </div>
+    <div class="gallery rv">
+      <img src="assets/studio-noir.jpg" alt="Cook mode on a phone in a dark studio" loading="lazy">
+      <img src="assets/studio-duo.jpg" alt="Money and Wellness on two phones" loading="lazy">
+      <img src="assets/studio-macro.jpg" alt="Close-up of the Wellness page" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="block dark rv" style="text-align:center">
+      <p class="eyebrow">Private</p>
+      <h2>Yours. On your phone.</h2>
+      <p class="lede" style="margin:22px auto 0">No account. No ads. No server holding your recipes. Your library, kitchen and history live on your phone. The reading and writing is done with your own free Groq key, so nothing sits in the middle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download" style="padding-top:0">
+  <div class="wrap">
+    <img class="rv" src="assets/mascot-happy.webp" alt="" style="width:150px;margin:0 auto 12px">
+    <h2 class="rv">Get Mise.</h2>
+    <p class="lede rv">Free. For Android. Installed straight from this page.</p>
+    <div class="cta rv">
+      <a class="pill" data-release href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span>Download for Android</span></a>
+    </div>
+    <p class="small rv" data-note style="margin-top:14px"></p>
+    <div class="steps">
+      <div class="rv"><b>1</b><h3>Download</h3><p>Tap the button on your phone and open the file when it finishes.</p></div>
+      <div class="rv"><b>2</b><h3>Allow the install</h3><p>Android asks once to let your browser install apps. Say yes, then Install.</p></div>
+      <div class="rv"><b>3</b><h3>Add your key</h3><p>Paste a free Groq key in Settings and share your first video to Mise.</p></div>
+    </div>
+    <p class="small rv" style="margin-top:26px">After that, Mise updates itself. New versions download on Wi-Fi and install when you're not using it.</p>
+  </div>
+</section>
+
+<div class="dlnote" id="dlnote" role="status" aria-live="polite">
+  <img src="assets/mascot-happy.webp" alt="">
+  <div><b id="dlnote-title">Downloading Mise…</b><p id="dlnote-body"></p></div>
+  <button type="button" aria-label="Close" onclick="document.getElementById('dlnote').classList.remove('on')">×</button>
+</div>
+
+<footer><div class="wrap"><span>Mise · made in Nairobi</span><span>Recipes stay on your phone.</span></div></footer>
+
+<script>
+  // release link
+  document.querySelectorAll('[data-release]').forEach(a => {
+    if (RELEASE_URL) {
+      a.href = RELEASE_URL;
+      a.setAttribute('download', 'mise.apk');
+      // the file downloads straight away; say what happens next
+      a.addEventListener('click', e => {
+        const android = /android/i.test(navigator.userAgent);
+        const note = document.getElementById('dlnote');
+        const t = document.getElementById('dlnote-title'), b = document.getElementById('dlnote-body');
+        if (android) {
+          t.textContent = 'Downloading Mise…';
+          b.innerHTML = '<ol>'
+            + '<li>Wait for <b>mise.apk</b> to finish. It shows at the bottom of the screen and in your notifications.</li>'
+            + '<li>Tap <b>Open</b>. Missed it? Open your <b>Downloads</b> and tap mise.apk.</li>'
+            + '<li>If Android asks, allow your browser to install apps, then tap <b>Install</b>.</li>'
+            + '</ol><small>Didn\'t start? <a href="' + RELEASE_FALLBACK + '">Download it from GitHub</a>.</small>';
+        } else {
+          e.preventDefault();
+          t.textContent = 'Mise is for Android';
+          b.innerHTML = 'Open this page on your Android phone and tap Download there. Or <a href="' + RELEASE_URL + '" download="mise.apk">download the file</a> to move it across.';
+        }
+        note.classList.add('on');
+      });
+    }
+    else if (a.closest('#download')) { a.classList.add('off'); a.querySelector('span').textContent = 'Release coming soon'; }
+  });
+  document.querySelectorAll('[data-note]').forEach(n => n.textContent = RELEASE_NOTE);
+  // little bento graphics
+  document.querySelectorAll('.ticks').forEach(t => { for (let i = 0; i < 26; i++) { const b = document.createElement('b'); if (i < 9) b.className = 'on'; b.style.height = (40 + 60 * Math.abs(Math.sin(i * .9))) + '%'; t.append(b); } });
+  document.querySelectorAll('.dots').forEach(t => { for (let i = 0; i < 30; i++) { const b = document.createElement('b'); if (i < 17) b.className = 'on'; t.append(b); } });
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <script>
   // ── The one thing to set before launch: the link to the release file (APK). ──
   const RELEASE_URL = 'https://github.com/Asta39/mise/releases/latest/download/mise.apk';
-  const RELEASE_NOTE = 'Android 7 or newer · 177 MB';
+  const RELEASE_NOTE = 'Android 7 or newer · 81 MB';
 </script>
 <style>
 @font-face{font-family:Outfit;src:url(assets/Outfit.ttf);font-weight:100 900;font-display:swap}
@@ -554,7 +554,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         const t = document.getElementById('dlnote-title'), b = document.getElementById('dlnote-body');
         if (android) {
           t.textContent = 'Downloading Mise…';
-          b.innerHTML = 'When it finishes, tap it in your notifications and choose <b style="display:inline;font-size:inherit">Install</b>. Didn\'t start? <a href="' + RELEASE_URL + '">Tap here</a>.';
+          b.innerHTML = 'When it finishes, tap it in your notifications and choose <b style="display:inline;font-size:inherit">Install</b>. Opened this from WhatsApp or Instagram? The download shows on a blank page there; that\'s fine.';
         } else {
           e.preventDefault();
           t.textContent = 'Mise is for Android';

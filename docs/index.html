@@ -11,8 +11,10 @@
 <meta name="theme-color" content="#F6F5F1">
 <link rel="preload" href="assets/Outfit.ttf" as="font" type="font/ttf" crossorigin>
 <script>
-  // ── The one thing to set before launch: the link to the release file (APK). ──
-  const RELEASE_URL = 'https://github.com/Asta39/mise/releases/latest/download/mise.apk';
+  // The APK sits next to this page (deployed with it), so the download starts
+  // without leaving the site. GitHub's release is the fallback.
+  const RELEASE_URL = 'mise.apk';
+  const RELEASE_FALLBACK = 'https://github.com/Asta39/mise/releases/latest/download/mise.apk';
   const RELEASE_NOTE = 'Android 7 or newer · 81 MB';
 </script>
 <style>
@@ -152,6 +154,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dlnote b{display:block;font-weight:500;font-size:17px}
 .dlnote p{font-size:14px;color:rgba(246,245,241,.7);margin-top:2px;line-height:1.4}
 .dlnote a{color:#F0A830;text-decoration:underline;text-underline-offset:3px}
+.dlnote ol{margin:8px 0 0;padding-left:18px;font-size:14px;color:rgba(246,245,241,.85);line-height:1.45}
+.dlnote li{margin:3px 0}
+.dlnote li b{display:inline;font-size:inherit;color:#F6F5F1}
+.dlnote small{display:block;margin-top:8px;font-size:12.5px;color:rgba(246,245,241,.55)}
 .dlnote button{margin-left:auto;align-self:flex-start;background:none;border:0;color:rgba(246,245,241,.6);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;font-family:inherit}
 @media(prefers-reduced-motion:reduce){.dlnote{transition:none}}
 /* reveal */
@@ -194,6 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><i></i><span><b>Share five in a row.</b> They line up and save in the background while you keep scrolling.</span></li>
         <li><i></i><span><b>A whole TikTok creator at once.</b> Paste their profile link and pick the recipes you want.</span></li>
         <li><i></i><span><b>No doubles.</b> Mise spots a look-alike before it saves the same dish twice.</span></li>
+        <li><i></i><span><b>A first look.</b> The first time you open a new recipe, its ingredients burst out of the video and settle into the list.</span></li>
       </ul>
     </div>
     <div class="art rv"><img class="phone" src="assets/phone-recipe.webp" alt="A recipe saved from a video"></div>
@@ -209,6 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul class="list">
         <li><i></i><span><b>Scale it.</b> Change the portions and every quantity follows.</span></li>
         <li><i></i><span><b>A timer on every step.</b> Five minutes to dice, twenty-five in the air fryer. Each one is ready to start.</span></li>
+        <li><i></i><span><b>Tick what you need.</b> The ingredients fly into your basket and onto the grocery list.</span></li>
         <li><i></i><span><b>Metric or original.</b> Flip between grams and the cups the creator used.</span></li>
         <li><i></i><span><b>Remix it.</b> Vegetarian, cheaper, quicker, or with what you already have.</span></li>
         <li><i></i><span><b>No method in the video?</b> Mise writes one you can edit.</span></li>
@@ -283,6 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul class="list">
         <li><i></i><span><b>Cook a full meal.</b> Pick the dishes and when you want to eat. Mise staggers the starts so everything lands on the table together.</span></li>
         <li><i></i><span><b>Leftovers count.</b> Save them when you finish cooking and they show up in the plan.</span></li>
+        <li><i></i><span><b>Ate it.</b> Mark a planned meal as eaten, at the time you had it.</span></li>
         <li><i></i><span><b>A gentle nudge.</b> A reminder with tonight's dish, if you want one.</span></li>
       </ul>
     </div>
@@ -417,6 +426,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><i></i><span><b>Today at a glance.</b> Calories against your target, protein, carbs and fat, fibre, sugar and salt.</span></li>
         <li><i></i><span><b>Judged per meal.</b> Mise only sees what you log, so it never tells you that you ate too little.</span></li>
         <li><i></i><span><b>Portions that match.</b> Ate half, or seconds? Tap ½, 1, 1½ or 2.</span></li>
+        <li><i></i><span><b>Didn't cook it in Mise?</b> Tap I ate this on the recipe, pick the meal and the time, and it counts the same.</span></li>
         <li><i></i><span><b>Weight and BMI,</b> with a line of how it's moving.</span></li>
       </ul>
       <img class="under" src="assets/card-today.webp" alt="Today: 1,820 of 1,930 kcal with protein, carbs and fat" style="max-width:480px">
@@ -498,9 +508,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="tile butter rv"><div class="big">2<small>left</small></div><div><h3>Running low</h3><p>Mise notices what's nearly finished before you start cooking.</p></div></div>
     </div>
     <div class="gallery rv">
-      <img src="assets/scene-market.jpg" alt="Mise at the market" loading="lazy">
-      <img src="assets/close-shopping.jpg" alt="Shopping mode close-up" loading="lazy">
-      <img src="assets/scene-counter.jpg" alt="Mise on the counter" loading="lazy">
+      <img src="assets/studio-noir.jpg" alt="Cook mode on a phone in a dark studio" loading="lazy">
+      <img src="assets/studio-duo.jpg" alt="Money and Wellness on two phones" loading="lazy">
+      <img src="assets/studio-macro.jpg" alt="Close-up of the Wellness page" loading="lazy">
     </div>
   </div>
 </section>
@@ -554,15 +564,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         const t = document.getElementById('dlnote-title'), b = document.getElementById('dlnote-body');
         if (android) {
           t.textContent = 'Downloading Mise…';
-          b.innerHTML = 'When it finishes, tap it in your notifications and choose <b style="display:inline;font-size:inherit">Install</b>. Opened this from WhatsApp or Instagram? The download shows on a blank page there; that\'s fine.';
+          b.innerHTML = '<ol>'
+            + '<li>Wait for <b>mise.apk</b> to finish. It shows at the bottom of the screen and in your notifications.</li>'
+            + '<li>Tap <b>Open</b>. Missed it? Open your <b>Downloads</b> and tap mise.apk.</li>'
+            + '<li>If Android asks, allow your browser to install apps, then tap <b>Install</b>.</li>'
+            + '</ol><small>Didn\'t start? <a href="' + RELEASE_FALLBACK + '">Download it from GitHub</a>.</small>';
         } else {
           e.preventDefault();
           t.textContent = 'Mise is for Android';
-          b.innerHTML = 'Open this page on your Android phone and tap Download there. Or <a href="' + RELEASE_URL + '">download the file</a> to move it across.';
+          b.innerHTML = 'Open this page on your Android phone and tap Download there. Or <a href="' + RELEASE_URL + '" download="mise.apk">download the file</a> to move it across.';
         }
         note.classList.add('on');
-        clearTimeout(note._t);
-        note._t = setTimeout(() => note.classList.remove('on'), 14000);
       });
     }
     else if (a.closest('#download')) { a.classList.add('off'); a.querySelector('span').textContent = 'Release coming soon'; }

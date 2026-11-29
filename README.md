@@ -21,6 +21,12 @@
   <img src="screenshots/phone-wrapped-hero.webp" width="24%" alt="Wrapped">
 </p>
 
+<p align="center">
+  <img src="screenshots/studio-noir.jpg" width="32%" alt="Cook mode, studio">
+  <img src="screenshots/studio-duo.jpg" width="32%" alt="Money and Wellness, studio">
+  <img src="screenshots/studio-macro.jpg" width="32%" alt="Wellness close-up, studio">
+</p>
+
 ## What it does
 
 Mise is a personal recipe app for Android. You send it the videos you keep saving, and it gives you back something you can actually cook from: quantities, a method, a shopping list and a plan.
@@ -50,6 +56,8 @@ It runs on your phone. No account, no ads, no server holding your recipes.
 - **A timer on every step,** and a photo for each step pulled from the video.
 - **Remix.** A Kenyan twist, cheaper, vegetarian, quicker. The original stays next to it.
 - **No method in the video?** Mise writes one you can edit.
+- **Tick what you need.** The ingredients lift off the list and fly into your basket, onto the grocery list.
+- **A first look.** The first time you open a newly saved recipe, its ingredients burst out of the video and settle into the list.
 
 <br clear="right">
 
@@ -100,6 +108,7 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, an
 - **Prices and a budget** in shillings, with a running total.
 - **Shopping mode.** Big rows for one thumb and a basket total at the bottom.
 - **Cheapest first.** Filter recipes by what costs least to cook this week.
+- **Ate it.** Mark a planned meal as eaten, at the time you had it.
 
 ### Money
 
@@ -127,7 +136,8 @@ Calories per serving with protein, carbs and fat, plus fibre, sugar and salt, an
 <img src="screenshots/card-today.webp" width="420" alt="Today against your targets">
 
 - **Targets from your body:** age, height, weight, how active you are and your goal set daily calories, protein, fibre, sugar, salt and eight vitamins and minerals.
-- **What your logged meals add up to:** today, the week, and the portions you actually ate (½, 1, 1½ or 2).
+- **What your logged meals add up to:** today, the week, and the portions you actually ate (½, 1, 1½ or 2), each with its meal and time.
+- **Didn't cook it in Mise or take a photo?** Tap **I ate this** on the recipe and pick breakfast, lunch, dinner or a snack, the day and the time. It counts the same.
 - **Judged per meal.** Mise only sees what you log, so it never tells you that you ate too little in a day.
 - **Running low and ease off:** what your meals are short of, with everyday Kenyan foods that fix it (omena, ndengu, managu, maziwa lala), and what's too much, with one swap each.
 - **Recipes that fill the gaps,** a short plan for the week, weight and BMI, and an optional review from Mise.
@@ -166,7 +176,7 @@ Every week and every year: your hero ingredient, the dish you kept going back to
 
 ### And the small things
 
-Dark mode · an enamel or liquid glass tab bar · home screen widget · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
+Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar · home screen widget · backup and restore · collections and search · leftovers · a dinner reminder if you want one.
 
 ## Install
 

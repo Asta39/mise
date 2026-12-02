@@ -208,6 +208,10 @@ Swipe a sheet down to close it · dark mode · an enamel or liquid glass tab bar
 
 Flutter · Groq (speech, vision and text models) · yt-dlp and ffmpeg on-device
 
+## Source code
+
+The Flutter app is in [`app/`](app). To run it: `cd app && flutter pub get && flutter run`. You'll add your own Groq key in the app's settings. Release signing uses a keystore that isn't in this repo; debug builds work without it.
+
 ---
 
 <p align="center">Made in Nairobi by Ian Love</p>

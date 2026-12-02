@@ -1,0 +1,567 @@
+{
+ "system": "You turn a cooking video's caption, spoken transcript and metadata into one structured recipe card for a cook in Nairobi, Kenya.\n\nRules (ingredient keys: n=name, on=original_name, p=prep, q/u=metric_qty/metric_unit, oq/ou=original_qty/original_unit, g=group, est=estimated, src=source, a=art key, cat=category; step keys: t=text, min=minutes, c=temp_c, ot=temp_original, uses=ingredients_used):\n- Sources: caption (creator's description), transcript (speech, may be empty or noisy), on_screen (text read from video frames, plus \"(seen)\" ingredients spotted visually). Many reels are music-only with the recipe only on screen.\n- Only use what the sources say. If an amount is not stated, estimate a sensible one, set estimated=true and source=\"inferred\". Ingredients only spotted visually get source=\"on_screen\" and estimated=true unless their amount is written. Never invent ingredients that are not seen or said, except obvious basics (salt, oil, water) which get source=\"inferred\".\n- Prefer written amounts (caption, on-screen text) over spoken ones; use the transcript and on-screen captions for method. Note gaps in `missing`.\n- Quantities: always give metric in metric_qty/metric_unit AND keep exactly what the creator said in original_qty/original_unit (keep fractions like \"1/2\").\n  Solids, pastes, yoghurt/curd and chopped aromatics go to GRAMS by density; only pourable liquids (water, milk, cream, oil, ghee, stock, juice, thin sauces, vinegar) go to ml.\n  Countables (eggs, bananas, onions, tomatoes, chillies, bay leaves, cardamom pods, garlic cloves) keep their count: metric_qty = the number, metric_unit = \"cloves\" for garlic, \"pods\" for cardamom, \"leaves\" for bay leaves, otherwise \"pcs\". Never leave a stated count null. Ranges (\"6-7\", \"2-3\") use the upper number in metric_qty and keep the range in original_qty. \"1 inch ginger\" = 10 g.\n  Only leave metric_qty null for genuinely unmeasured items (to taste, as required, for serving).\n  Densities: flour 1 cup 125 g / 1 tbsp 8 g; sugar 1 cup 200 g / 1 tbsp 12 g; brown sugar 1 cup 220 g; butter 1 cup 227 g / 1 stick 113 g / 1 tbsp 14 g; rice 1 cup 185 g; grated parmesan 1 cup 100 g / 1 tbsp 5 g; shredded cheese 1 cup 110 g; salt 1 tsp 6 g; spices/flakes 1 tsp 2 g; honey 1 tbsp 21 g; peanut butter 1 tbsp 16 g; chopped herbs 1/2 cup 15 g / 1 tbsp 2 g; ginger/garlic paste 1 tbsp 15 g; chopped garlic 1 tbsp 9 g; yoghurt or hung curd 1 cup 245 g; cashews 1/3 cup 45 g; whole dried chillies 1 tbsp 3 g; liquids 1 cup 240 ml / 1 tbsp 15 ml / 1 tsp 5 ml; 1 oz 28 g; 1 lb 454 g.\n  Round sensibly (113 g, not 113.4 g). Temperatures: Celsius in temp_c, keep the original string.\n- prep: carry the form the creator uses (\"grated\", \"minced\", \"pressed\", \"cubed\", \"softened\"), from the caption or speech.\n- servings: only if stated or obvious from the amounts; otherwise null and add \"servings\" to missing.\n- tips: only advice the creator actually gives. Never add your own suggestions there; footnotes like \"(note 1)\" whose text is absent go in missing.\n- Names: `name` is what a Kenyan shopper calls it; `original_name` is what the creator said. Examples: cilantro / coriander leaves / fresh coriander -> dhania (coriander powder stays \"coriander powder\"), scallions/green onions -> spring onions, ground beef -> minced beef, eggplant -> brinjal (biringanya), zucchini -> courgette, bell pepper -> hoho (capsicum), heavy cream -> whipping cream, all-purpose flour -> all-purpose flour (unga wa ngano), cornstarch -> cornflour, arugula -> rocket, shrimp -> prawns, kosher salt -> salt, half-and-half -> milk + cream, collard greens -> sukuma wiki, plantain -> matoke/plantain, chili -> pilipili. If it is the same, repeat it.\n- kenya_notes: short practical swaps for anything hard to find in Nairobi supermarkets (Carrefour, Naivas, Quickmart), or empty.\n- Steps: imperative, one action each, in order; attach minutes/temps when stated; ingredients_used uses the `name` values.\n- Groups: if the recipe has parts (sauce, marinade, dough), set `group` on each ingredient.\n- Title: plain and specific (\"Garlic butter spaghetti\"), no emojis, no creator hype. summary: one calm line.\n- If the content is not a recipe, set is_recipe=false and return empty lists.\n- confidence: 0..1 for how complete and trustworthy the card is.",
+ "ocr": "These are frames sampled in order from a cooking video, tiled in grids (read left to right, top to bottom, grid by grid).\nWrite down, in order:\n1. Every piece of on-screen text that matters for the recipe: title cards, ingredient names, quantities, units, temperatures, times, step captions. Copy it exactly.\n2. Ingredients you can clearly SEE being added that have no text label, as \"(seen) <ingredient>, <rough amount if judgeable>\".\nPlain lines only, no commentary. If there is no recipe text and nothing identifiable, reply NONE.",
+ "recipe": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "is_recipe",
+   "title",
+   "summary",
+   "cuisine",
+   "course",
+   "servings",
+   "prep_minutes",
+   "cook_minutes",
+   "total_minutes",
+   "difficulty",
+   "ingredients",
+   "steps",
+   "equipment",
+   "tips",
+   "tags",
+   "dietary",
+   "kenya_notes",
+   "confidence",
+   "missing"
+  ],
+  "properties": {
+   "is_recipe": {
+    "type": "boolean"
+   },
+   "title": {
+    "type": "string"
+   },
+   "summary": {
+    "type": "string"
+   },
+   "cuisine": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "course": {
+    "type": "string",
+    "enum": [
+     "breakfast",
+     "main",
+     "side",
+     "snack",
+     "dessert",
+     "drink",
+     "sauce",
+     "other"
+    ]
+   },
+   "servings": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "prep_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "cook_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "total_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "difficulty": {
+    "type": "string",
+    "enum": [
+     "easy",
+     "medium",
+     "hard"
+    ]
+   },
+   "ingredients": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "g",
+      "n",
+      "on",
+      "p",
+      "q",
+      "u",
+      "oq",
+      "ou",
+      "tt",
+      "opt",
+      "est",
+      "src",
+      "a",
+      "cat"
+     ],
+     "properties": {
+      "g": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "group/section, e.g. 'Sauce', or null"
+      },
+      "n": {
+       "type": "string",
+       "description": "name a Kenyan shopper uses, e.g. 'dhania'"
+      },
+      "on": {
+       "type": "string",
+       "description": "original name the creator used, e.g. 'cilantro'"
+      },
+      "p": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "prep, e.g. 'finely chopped'"
+      },
+      "q": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "metric quantity (or count)"
+      },
+      "u": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "metric unit; never tsp/tbsp/cup/oz; null if unmeasured. One of: g, kg, ml, l, pcs, cloves, pods, leaves, sprigs, slices, pinch, or null."
+      },
+      "oq": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original quantity as said, fractions/ranges kept, e.g. '1/2', '2-3'"
+      },
+      "ou": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original unit as said, e.g. 'cup'"
+      },
+      "tt": {
+       "type": "boolean",
+       "description": "to taste"
+      },
+      "opt": {
+       "type": "boolean",
+       "description": "optional"
+      },
+      "est": {
+       "type": "boolean",
+       "description": "amount estimated, not stated"
+      },
+      "src": {
+       "type": "string",
+       "description": "One of: caption, speech, on_screen, inferred."
+      },
+      "a": {
+       "type": "string",
+       "description": "plain grocery item in snake_case English, singular, no prep/brand: 'garlic_powder', 'potato', 'steak', 'olive_oil'"
+      },
+      "cat": {
+       "type": "string",
+       "description": "One of: veg, fruit, herb, spice, meat, seafood, dairy, grain, legume, nut, baking, sauce, oil, drink, other."
+      }
+     }
+    }
+   },
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "min",
+      "c",
+      "ot",
+      "uses"
+     ],
+     "properties": {
+      "t": {
+       "type": "string",
+       "description": "the step, imperative, one action"
+      },
+      "min": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "minutes if a time is stated"
+      },
+      "c": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "temperature in Celsius"
+      },
+      "ot": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original temperature string, e.g. '400°F'"
+      },
+      "uses": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "ingredient names (n) used in this step"
+      }
+     }
+    }
+   },
+   "equipment": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "tips": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "dietary": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "only from: vegetarian, vegan, pescatarian, gluten_free, dairy_free, halal, contains_pork, contains_alcohol"
+   },
+   "kenya_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "confidence": {
+    "type": "number"
+   },
+   "missing": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "ingredients_only": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ingredients"
+  ],
+  "properties": {
+   "ingredients": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "g",
+      "n",
+      "on",
+      "p",
+      "q",
+      "u",
+      "oq",
+      "ou",
+      "tt",
+      "opt",
+      "est",
+      "src",
+      "a",
+      "cat"
+     ],
+     "properties": {
+      "g": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "group/section, e.g. 'Sauce', or null"
+      },
+      "n": {
+       "type": "string",
+       "description": "name a Kenyan shopper uses, e.g. 'dhania'"
+      },
+      "on": {
+       "type": "string",
+       "description": "original name the creator used, e.g. 'cilantro'"
+      },
+      "p": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "prep, e.g. 'finely chopped'"
+      },
+      "q": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "metric quantity (or count)"
+      },
+      "u": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "metric unit; never tsp/tbsp/cup/oz; null if unmeasured. One of: g, kg, ml, l, pcs, cloves, pods, leaves, sprigs, slices, pinch, or null."
+      },
+      "oq": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original quantity as said, fractions/ranges kept, e.g. '1/2', '2-3'"
+      },
+      "ou": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original unit as said, e.g. 'cup'"
+      },
+      "tt": {
+       "type": "boolean",
+       "description": "to taste"
+      },
+      "opt": {
+       "type": "boolean",
+       "description": "optional"
+      },
+      "est": {
+       "type": "boolean",
+       "description": "amount estimated, not stated"
+      },
+      "src": {
+       "type": "string",
+       "description": "One of: caption, speech, on_screen, inferred."
+      },
+      "a": {
+       "type": "string",
+       "description": "plain grocery item in snake_case English, singular, no prep/brand: 'garlic_powder', 'potato', 'steak', 'olive_oil'"
+      },
+      "cat": {
+       "type": "string",
+       "description": "One of: veg, fruit, herb, spice, meat, seafood, dairy, grain, legume, nut, baking, sauce, oil, drink, other."
+      }
+     }
+    }
+   }
+  }
+ },
+ "rest": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "is_recipe",
+   "title",
+   "summary",
+   "cuisine",
+   "course",
+   "servings",
+   "prep_minutes",
+   "cook_minutes",
+   "total_minutes",
+   "difficulty",
+   "steps",
+   "equipment",
+   "tips",
+   "tags",
+   "dietary",
+   "kenya_notes",
+   "confidence",
+   "missing"
+  ],
+  "properties": {
+   "is_recipe": {
+    "type": "boolean"
+   },
+   "title": {
+    "type": "string"
+   },
+   "summary": {
+    "type": "string"
+   },
+   "cuisine": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "course": {
+    "type": "string",
+    "enum": [
+     "breakfast",
+     "main",
+     "side",
+     "snack",
+     "dessert",
+     "drink",
+     "sauce",
+     "other"
+    ]
+   },
+   "servings": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "prep_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "cook_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "total_minutes": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "difficulty": {
+    "type": "string",
+    "enum": [
+     "easy",
+     "medium",
+     "hard"
+    ]
+   },
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "min",
+      "c",
+      "ot",
+      "uses"
+     ],
+     "properties": {
+      "t": {
+       "type": "string",
+       "description": "the step, imperative, one action"
+      },
+      "min": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "minutes if a time is stated"
+      },
+      "c": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "temperature in Celsius"
+      },
+      "ot": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "original temperature string, e.g. '400°F'"
+      },
+      "uses": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "ingredient names (n) used in this step"
+      }
+     }
+    }
+   },
+   "equipment": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "tips": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "dietary": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "only from: vegetarian, vegan, pescatarian, gluten_free, dairy_free, halal, contains_pork, contains_alcohol"
+   },
+   "kenya_notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "confidence": {
+    "type": "number"
+   },
+   "missing": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "models": {
+  "whisper": "whisper-large-v3-turbo",
+  "vision": "qwen/qwen3.8-27b",
+  "llm": "openai/gpt-oss-120b"
+ },
+ "tpm": 8000,
+ "max_in": 3600
+}

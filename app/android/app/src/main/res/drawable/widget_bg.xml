@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Enamel butter: one soft light from the top -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:startColor="#FFFAEDB4" android:centerColor="#FFF6E7A1" android:endColor="#FFEBD98A"/>
+    <corners android:radius="28dp"/>
+</shape>

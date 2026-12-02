@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where the camera app may write cook-log photos (inside Mise's own files). -->
+<paths>
+    <files-path name="photos" path="photos/" />
+    <files-path name="exports" path="exports/" />
+</paths>

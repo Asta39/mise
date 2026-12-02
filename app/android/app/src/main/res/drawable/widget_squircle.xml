@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the widget's outline: the photo is clipped to it -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FF1A1A18"/>
+    <corners android:radius="30dp"/>
+</shape>

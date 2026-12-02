@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch screen before Android 12: butter yellow with the Mise bowl -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/mise_butter" />
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/splash_bowl" />
+    </item>
+</layer-list>
